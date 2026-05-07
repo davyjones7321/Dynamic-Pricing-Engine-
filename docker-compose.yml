@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    command: uvicorn src.dynamic_pricing.api:app --host 0.0.0.0 --port 8002
+    ports:
+      - "8002:8002"
+  dashboard:
+    build: .
+    command: streamlit run src/dynamic_pricing/dashboard.py --server.port 8503 --server.address 0.0.0.0
+    ports:
+      - "8503:8503"
